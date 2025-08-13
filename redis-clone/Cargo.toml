@@ -1,0 +1,17 @@
+[package]
+name = "redis-clone"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+bytes = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+redis-client = { path = "../redis-client" }
+criterion = { version = "0.5", features = ["async_tokio"] }
