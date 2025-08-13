@@ -1,0 +1,29 @@
+[package]
+name = "pingora-gateway"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["trace"] }
+reqwest = { version = "0.11", default-features = false, features = [
+    "rustls-tls",
+] }
+hyper = "1.0"
+tokio = { workspace = true }
+async-trait = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+kafka-client = { path = "../kafka-client" }
+uuid = { version = "1.10", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+once_cell = "1.19"
+
+[[bin]]
+name = "working-gateway"
+path = "src/working_gateway.rs"
